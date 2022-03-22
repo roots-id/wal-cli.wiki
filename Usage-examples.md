@@ -4,18 +4,18 @@ Create a wallet for the issuer using the following command:
 
 `$ ./wal.sh new-wallet issuer_wallet`  
 
-_issuer_wallet_ is an arbitrary name, it can be changed.
+_issuer_wallet_ is an arbitrary name. You can change it.
 
 Expected response:
 ```
 -- new-wallet --
 wallet created
 ```
-Then create a wallet for the holder. In this case provide the mnemonic phrase using the option `-m`
+Then create a wallet for the holder. In this case, provide the mnemonic phrase using the option `-m`.
   
 `$ ./wal.sh new-wallet holder_wallet -m poet,account,require,learn,misery,monitor,medal,great,blossom,steak,rain,crisp`  
 
-_holder_wallet_ is an arbitrary name, it can be changed. The mnemonic is not arbitrary, use a valid one.
+_holder_wallet_ is an arbitrary name; you can change it. The mnemonic is not random; use a valid one.
 
 Expected response:
 ```
@@ -23,7 +23,7 @@ Expected response:
 wallet created
 ```
 
-You may have noticed both wallets exits on the same WAL instance, this is because WAL is multitenant. 
+You may have noticed both wallets exist on the same WAL instance, and this is because WAL is multitenant. 
 
 # Sample #2 Create issuer and holder DIDs and publish the issuer DID
 
@@ -39,7 +39,7 @@ Expected response:
 DID created
 ```
 
-For the issuer DID add `-i` option to the command, this will add issuing and revocation keys to the DID document. When `-i` option is not used only the master key is included.
+To create an issuer DID, add the `-i` option to the command; this will add issuing and revocation keys to the DID document. When the `-i` option is not used, only the master key is included.
 
 `$ ./wal.sh new-did issuer_wallet issuer_did -i`
 
@@ -76,7 +76,7 @@ DID published
 
 # Sample #3 Issue and verify a credential
 
-To issue a credential is required to know the holder did:prism long form, use the command below to display the DID data:
+To issue a credential is required to know the holder did:prism long-form, use the command below to display the DID data:
 
 `$ ./wal.sh show-did holder_wallet holder_did`
 
@@ -108,7 +108,7 @@ Copy the _uriLongForm_ value and use it in the command `issue-cred`:
 `$ ./wal.sh issue-cred issuer_wallet issuer_did did:prism:654a4a9113e7625087fd0d3143fcac05ba34013c55e1be12daadd2d5210adc4d:Cj8KPRI7CgdtYXN0ZXIwEAFKLgoJc2VjcDI1NmsxEiEDA7B2nZ_CvcIdkU2ovzBEovGzjwZECMUeHUeNo5_0Jug credential_a`
 
 The credential is issued by the _issuer_wallet_, under the _issuer_did_ signature. The value _credential_a_ is an arbitrary alias.
-In this example the content of the credential is a randomized value, using the option `-j` you can provided a custom json file with credential content. 
+In this example, the content of the credential is a randomized value. Using the option `-j`, you can provide a custom JSON file with credential content.  
 
 Expected Response:
 ```
@@ -133,11 +133,11 @@ Current operation status: AWAIT_CONFIRMATION
 Credential issued
 ```
 
-To verify the credential use the command:
+To verify the credential, use the command:
 
 `$ ./wal.sh verify-cred issuer_wallet issued credential_a`
 
-WAL wallets have two sets of credential collections, one is for credentials issued by the wallet and the other is for imported credentials. The parameter _issued_ is used to indicate where to find the credential to be verified.
+WAL wallets have two sets of credential collections, one is for credentials issued by the wallet, and the other is for imported credentials. The parameter _issued_ is used to indicate where to find the credential to be verified.
 
 Expected response:
 ```
@@ -151,7 +151,7 @@ Export the credential using the command:
 
 `$ ./wal.sh export-cred issuer_wallet credential_a credential_a.json`
 
-You can only export credentials from the issued collection, _credential_a.json_ is the output filename.
+You can only export credentials from the issued collection. _ credential_a.json_ is the output filename.
 
 Expected response:
 ```
@@ -177,7 +177,7 @@ Verify the imported credential with the command:
 
 `$ ./wal.sh verify-cred holder_wallet imported credential_a`
 
-The argument _imported_ indicates the collection containing the credential, since this is an imported credential use _imported_ instead of _issued_.
+The argument _imported_ indicates the credential's collection, since this is an imported credential use _imported_ instead of _issued_.
 
 Expected response:
 ```
@@ -187,7 +187,7 @@ Valid credential.
 
 # Sample #7 Revoke a credential
 
-From the issuer wallet revoke the credential with the command:
+From the issuer wallet, revoke the credential with the command:
 
 `$ ./wal.sh revoke-cred issuer_wallet credential_a`
 
@@ -210,7 +210,7 @@ Current operation status: AWAIT_CONFIRMATION
 Credential revoked
 ```
 
-Verify the credential from the holder and issuer wallet, in both cases it will say the credential is invalid.
+Verify the credential from the holder and issuer wallet. In both cases, it will say the credential is invalid.
 
 `$ ./wal.sh verify-cred holder_wallet imported credential_a`
 
