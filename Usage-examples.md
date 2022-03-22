@@ -1,4 +1,4 @@
-# Sample #1 Create issuer and holder wallets
+# Example #1 - Create issuer and holder wallets
 
 Create a wallet for the issuer using the following command:
 
@@ -25,7 +25,7 @@ wallet created
 
 You may have noticed both wallets exist on the same WAL instance, and this is because WAL is multitenant. 
 
-# Sample #2 Create issuer and holder DIDs and publish the issuer DID
+# Example #2 - Create issuer and holder DIDs and publish the issuer DID
 
 To create the holder DID use the command:
 
@@ -74,7 +74,7 @@ Current operation status: AWAIT_CONFIRMATION
 DID published
 ```
 
-# Sample #3 Issue and verify a credential
+# Example #3 - Issue and verify a credential
 
 To issue a credential is required to know the holder did:prism long-form, use the command below to display the DID data:
 
@@ -145,7 +145,7 @@ Expected response:
 Valid credential.
 ```
 
-# Sample #4 Export a credential
+# Example #4 - Export a credential
 
 Export the credential using the command:
 
@@ -159,7 +159,7 @@ Expected response:
 Credential exported
 ```
 
-# Sample #5 Import a credential and verify it
+# Example #5 - Import a credential and verify it
 
 Import the credential using the command:
 
@@ -185,7 +185,7 @@ Expected response:
 Valid credential.
 ```
 
-# Sample #7 Revoke a credential
+# Example #6 - Revoke a credential
 
 From the issuer wallet, revoke the credential with the command:
 
