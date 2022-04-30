@@ -1,0 +1,1 @@
+WAL-CLI Closure video for Catalyst: https://youtu.be/_9T0JwbNdxU
