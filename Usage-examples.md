@@ -78,11 +78,11 @@ DID published
 
 To issue a credential is required to know the holder did:prism long-form, use the command below to display the DID data:
 
-`$ ./wal.sh show-did holder_wallet holder_did`
+`$ ./wal.sh show-did-data holder_wallet holder_did`
 
 Expected response:
 ```
--- show-did --
+-- show-did-data --
 {
     "alias": "holder_did",
     "didIdx": 0,
